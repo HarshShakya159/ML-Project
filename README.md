@@ -1,5 +1,9 @@
 # ML-Project
+## Introduction
 
+This project uses an encoder-only Transformer to classify emotion and emotional intensity from speech and song recordings. The model takes a sequence of 13 MFCCs extracted from an audio recording and produces two predictions: one of eight emotions and an intensity of either normal or strong.
+
+The model is trained and evaluated using the RAVDESS dataset, with separate actors in the training, validation and test sets.
 ## Project Files
 
 - 'complete_audio.ipynb' - Data preprocessing and MFCC extraction
@@ -17,6 +21,43 @@ The dataset, model weights, training results, graphs and confusion matrices can 
 
 https://drive.google.com/drive/folders/1ujN27SA-JRocMrYhs559KhdcsWbSRtfx?usp=drive_link
 
+## Model
+
+### Model Architecture
+
+Our model is an encoder-only Transformer that takes a sequence of 13 MFCCs as input and predicts both emotion and emotional intensity.
+
+![Model Architecture](model_figure.webp)
+
+### Model Parameters
+
+- Larger Transformer: 3,230,218 trainable parameters
+- Smaller Transformer: 432,906 trainable parameters
+
+Parameter breakdown of the larger model:
+
+| Component | Parameters |
+|---|---:|
+| Input projection | 3,584 |
+| Positional encoding | 0 |
+| Transformer encoder | 3,159,040 |
+| Layer normalization | 512 |
+| Emotion classification head | 33,928 |
+| Intensity classification head | 33,154 |
+| **Total** | **3,230,218** |
+
+Most of the parameters come from the Transformer encoder. The rest come from the input projection, layer normalization, and the two classification heads. Positional encoding and average pooling do not have trainable parameters.
+
+### Test Examples
+
+|  | Successful Example | Unsuccessful Example |
+|---|---|---|
+| Audio file | '03-02-01-01-01-01-07.wav' | '03-02-02-01-02-01-07.wav' |
+| Actual emotion | Neutral | Calm |
+| Predicted emotion | Neutral | Neutral |
+| Actual intensity | Normal | Normal |
+| Predicted intensity | Normal | Normal |
+
 ## DATA
 
 ### Source
@@ -25,7 +66,7 @@ https://drive.google.com/drive/folders/1ujN27SA-JRocMrYhs559KhdcsWbSRtfx?usp=dri
 - The dataset used in this project is from the RAVDESS database of Emotional Speech and Song obtained from Kaggle.
 - Our model only considers the Audio-only portion of the dataset of 2,452 recordings from 24 professional actors (odd=male, even=female)
 - They either sing or speak two statements: "Kids are talking by the door" and "Dogs are sitting by the door".
-- The initial metadata "organized_metadata_v1.csv" contains [filename, filepath, chanenel, emotion, emotion_id, intensity, intensity_id, statement, actor]
+- The initial metadata "organized_metadata_v1.csv" contains [filename, filepath, channel, emotion, emotion_id, intensity, intensity_id, statement, actor]
 - We only use 2,452 .wav files from the dataset.
 
 | Emotion | Speech | Song | Total |
@@ -43,7 +84,7 @@ https://drive.google.com/drive/folders/1ujN27SA-JRocMrYhs559KhdcsWbSRtfx?usp=dri
 ### Data Transformation
 - We trimmed the silence from each recording and converted it into a sequence of 13 MFCCs (16 kHz, window 2,048, hop 512).
 - We then normalized the MFCCs using the training set's mean and standard deviation, and zero-padded each batch to its longest sequence with a mask so the model ignored the padding
-- We did not use Data augmentation
+- We did not use data augmentation
 ### Data split
 - We split the data by actor (seed 100) into 18 training, 3 validation and 3 test actors (1,828, 312 and 312 recordings), so that no speaker appeared in more than one set.
 
@@ -59,7 +100,7 @@ For emotion classification, the model achieved a test accuracy of 59.29%. For em
 
 ![Confusion Matrix](confusion_matrices.png)
 
-The confusion matrix in provides a more detailed breakdown of the emotion classification performance for each emotion category. Overall, the model performed particularly well on the angry, sad, and happy emotions.  
+The confusion matrix provides a more detailed breakdown of the emotion classification performance for each emotion category. Overall, the model performed particularly well on the angry, sad, and happy emotions.  
 
 For speech emotion classification, the model achieved its strongest results on calm and angry emotions, while the model performed poorly for fearful and disgust. For song, the model has good performance on happy and sad emotions, while the model performed poorly on calm and fearful emotions.
 
@@ -72,10 +113,10 @@ For speech emotion classification, the model achieved its strongest results on c
 - Worked on model implementation and tuning.
 
 ### Sameer Hidery
-- Worked on the main Transformer implementation.
+- Worked on Transformer development, model training and the final report.
 
 ### Temirali
-- Worked on Model 3 to reduce overfitting.
+- Worked on Model 2 to reduce overfitting.
 
 ### All authors worked on the report
 
