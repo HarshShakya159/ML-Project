@@ -39,6 +39,10 @@ https://drive.google.com/drive/folders/1ujN27SA-JRocMrYhs559KhdcsWbSRtfx?usp=dri
 | Disgust | 192 | 0 | 192 |
 | **Total** | **1,440** | **1,012** | **2,452** |
 
+### Data Transformation
+- We trimmed the silence from each recording and converted it into a sequence of 13 MFCCs (16 kHz, window 2,048, hop 512).
+- We then normalized the MFCCs using the training set's mean and standard deviation, and zero-padded each batch to its longest sequence with a mask so the model ignored the padding
+- We did not use Data augmentation
 ### Data split
 - We split the data by actor (seed 100) into 18 training, 3 validation and 3 test actors (1,828, 312 and 312 recordings), so that no speaker appeared in more than one set.
 
