@@ -29,7 +29,7 @@ For emotion classification, the model achieved a test accuracy of 59.29%. For em
 
 ![Confusion Matrix](confusion_matrices.png)
 
-The confusion matrix in provides a more detailed breakdown of the emotion classification performance for each emotion category. For speech the model performed particularly well on the angry, sad, and happy emotions.  
+The confusion matrix in provides a more detailed breakdown of the emotion classification performance for each emotion category. Overall, the model performed particularly well on the angry, sad, and happy emotions.  
 
 For speech emotion classification, the model achieved its strongest results on calm and angry emotions, while the model performed poorly for fearful and disgust. For song, the model has good performance on happy and sad emotions, while the model performed poorly on calm and fearful emotions.
 
