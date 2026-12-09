@@ -113,7 +113,7 @@ For speech emotion classification, the model achieved its strongest results on c
 - Worked on model implementation and tuning.
 
 ### Sameer Hidery
-- Worked on Transformer development, model training and the final report.
+- Worked on Transformer development and model training.
 
 ### Temirali
 - Worked on Model 2 to reduce overfitting.
