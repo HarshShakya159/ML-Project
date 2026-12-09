@@ -78,6 +78,11 @@ For speech emotion classification, the model achieved its strongest results on c
 
 ### All authors worked on the report
 
+
+## Ethical Considerations
+- Good results on acted recordings do not show that the model can reliably recognize emotions in real situations, and if its predictions were used to judge people in job interviews, schools or workplaces, mistakes could lead to unfair treatment. Our model predicts the emotion and intensity expressed in a recording, not what someone actually feels, so its limitations should be stated clearly and its outputs should not be the sole basis for decisions about people.
+- Our training data includes 24 actors speaking Western English with North American accents and does not contain genuine emotions which the model may not generalize well to different accents, languages, and speaking dialect.
+- 
 ## Notes
 
 - The preprocessing notebook saves the data as 'complete_audio_df_2.pkl' (for testing), while the training scripts use 'complete_audio_df.pkl'. Rename the file or update 'PKL_PATH'.
