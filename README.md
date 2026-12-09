@@ -17,6 +17,31 @@ The dataset, model weights, training results, graphs and confusion matrices can 
 
 https://drive.google.com/drive/folders/1ujN27SA-JRocMrYhs559KhdcsWbSRtfx?usp=drive_link
 
+## DATA
+
+### Source
+
+- The dataset used in this project is from the RAVDESS database of Emotional Speech and Song obtained from Kaggle.
+- Our model only considers the Audio-only portion of the dataset of 2,452 recordings from 24 professional actors (odd=male, even=female)
+- They either sing or speak two statements: "Kids are talking by the door" and "Dogs are sitting by the door".
+- The initial metadata "organized_metadata_v1.csv" contains [filename, filepath, chanenel, emotion, emotion_id, intensity, intensity_id, statement, actor]
+- We only use 2,452 .wav files from the dataset.
+
+| Emotion | Speech | Song | Total |
+|---|---|---|---|
+| Neutral | 96 | 92 | 188 |
+| Calm | 192 | 184 | 376 |
+| Happy | 192 | 184 | 376 |
+| Sad | 192 | 184 | 376 |
+| Angry | 192 | 184 | 376 |
+| Fearful | 192 | 184 | 376 |
+| Surprised | 192 | 0 | 192 |
+| Disgust | 192 | 0 | 192 |
+| **Total** | **1,440** | **1,012** | **2,452** |
+
+### Data split
+- We split the data by actor (seed 100) into 18 training, 3 validation and 3 test actors (1,828, 312 and 312 recordings), so that no speaker appeared in more than one set.
+
 ## Training
 
 ![Training Curves](large_training_metrics.png)
