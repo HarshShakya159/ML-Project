@@ -62,6 +62,22 @@ The confusion matrix in provides a more detailed breakdown of the emotion classi
 
 For speech emotion classification, the model achieved its strongest results on calm and angry emotions, while the model performed poorly for fearful and disgust. For song, the model has good performance on happy and sad emotions, while the model performed poorly on calm and fearful emotions.
 
+## Authors
+
+### Harsh Shakya
+- Worked on data preprocessing and MFCC extraction.
+
+### Edward Lie
+- Worked on model implementation and tuning.
+
+### Sameer Hidery
+- Worked on the main Transformer implementation.
+
+### Temirali
+- Worked on Model 3 to reduce overfitting.
+
+### All authors worked on the report
+
 ## Notes
 
 - The preprocessing notebook saves the data as 'complete_audio_df_2.pkl' (for testing), while the training scripts use 'complete_audio_df.pkl'. Rename the file or update 'PKL_PATH'.
