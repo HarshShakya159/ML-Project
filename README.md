@@ -17,6 +17,22 @@ The dataset, model weights, training results, graphs and confusion matrices can 
 
 https://drive.google.com/drive/folders/1ujN27SA-JRocMrYhs559KhdcsWbSRtfx?usp=drive_link
 
+## Training
+
+![Training Curves](large_training_metrics.png)
+
+Hyperparameters are adjusted through experimentation to identify configurations that provide the best validation performance. Different configurations are evaluated using validation loss and accuracy for both emotion and intensity classification. The final configuration is selected based on its overall validation performance across both tasks.
+
+## Results
+
+For emotion classification, the model achieved a test accuracy of 59.29%. For emotional intensity, the model achieved an accuracy of 77.56%.
+
+![Confusion Matrix](confusion_matrices.png)
+
+The confusion matrix in provides a more detailed breakdown of the emotion classification performance for each emotion category. For speech the model performed particularly well on the angry, sad, and happy emotions.  
+
+For speech emotion classification, the model achieved its strongest results on calm and angry emotions, while the model performed poorly for fearful and disgust. For song, the model has good performance on happy and sad emotions, while the model performed poorly on calm and fearful emotions.
+
 ## Notes
 
 - The preprocessing notebook saves the data as 'complete_audio_df_2.pkl' (for testing), while the training scripts use 'complete_audio_df.pkl'. Rename the file or update 'PKL_PATH'.
